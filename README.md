@@ -1,3 +1,32 @@
+# Product CRUD example
+
+An Arabic product management example built with Laravel for Go, Inertia, React, TypeScript, and Tailwind CSS.
+
+## Where the CRUD code lives
+
+| Area | File |
+| --- | --- |
+| Web routes | `routes/web.go` |
+| Request handlers and validation | `handlers/products/products.go` |
+| Product model | `models/product.go` |
+| Product table migration | `database/migrations/2026_12_03_000000_create_products_table.go` |
+| Migration registration | `database/migrations/migrations.go` |
+| React page | `resources/js/pages/Products/Index.tsx` |
+| Feature tests | `tests/feature/products_test.go` |
+
+The home page and `/products` show the product list. Form submissions use `POST /products` to create, `PUT /products/{product}` to update, and `DELETE /products/{product}` to delete.
+
+## Run locally
+
+1. Copy `.env.example` to `.env` and set `DATABASE_URL` to a MySQL database.
+2. Install frontend dependencies with `npm install`.
+3. Run `go run . migrate` to create the tables.
+4. Run `npm run dev` for the Go server, queue worker, and Vite development server.
+
+Run checks with `go test ./...`, `npm run types:check`, and `npm run build`.
+
+## Framework
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 ## About Laravel
